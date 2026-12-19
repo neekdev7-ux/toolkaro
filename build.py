@@ -25,6 +25,8 @@ CONFIG = {
     # TODO(Neil): paste AdSense publisher id / GA4 id here after approval, e.g. "ca-pub-XXXX".
     "adsense_id": "",
     "ga4_id": "",
+    # Cache-bust query for CSS/JS/favicon; bump on every design change.
+    "asset_version": "bw1",
 }
 
 CATEGORIES = [
@@ -87,13 +89,12 @@ def u(path):
     return CONFIG["base_path"].rstrip("/") + path
 
 
-LOGO_SVG = """<svg class="mark" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
-<rect x="2" y="2" width="36" height="36" rx="9" fill="#f5a300"/>
-<path d="M11 12h18M20 12v16" stroke="#121e4d" stroke-width="4.5" stroke-linecap="round"/>
-<circle cx="29.5" cy="28.5" r="3" fill="#0e7c6b"/></svg>"""
+LOGO_SVG = """<svg class="mark" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="2" y="2" width="36" height="36" rx="9" fill="#ffffff"/>
+<path d="M11 12h18M20 12v16" stroke="#000000" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="29.5" cy="28.5" r="3" fill="#000000"/></svg>"""
 
-RULE_SVG = """<svg class="marigold-rule" viewBox="0 0 1200 6" preserveAspectRatio="none" aria-hidden="true">
-<path d="M0 3 Q 150 0 300 3 T 600 3 T 900 3 T 1200 3" fill="none" stroke="#f5a300" stroke-width="3"/></svg>"""
+RULE_SVG = '<div class="header-rule" aria-hidden="true"></div>'
 
 SEARCH_SVG = """<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
 <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>"""
@@ -124,6 +125,7 @@ def head(title, meta, path, jsonld=None):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(meta)}">
 <link rel="canonical" href="{esc(url)}">
@@ -134,8 +136,8 @@ def head(title, meta, path, jsonld=None):
 <meta property="og:url" content="{esc(url)}">
 <meta property="og:image" content="{domain}/assets/og.svg">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="{u('/assets/favicon.svg')}" type="image/svg+xml">
-<link rel="stylesheet" href="{u('/assets/style.css')}">
+<link rel="icon" href="{u('/assets/favicon.svg')}?v={CONFIG['asset_version']}" type="image/svg+xml">
+<link rel="stylesheet" href="{u('/assets/style.css')}?v={CONFIG['asset_version']}">
 {ads}{ga}
 {ld}
 </head>
@@ -171,8 +173,8 @@ available and dated on each page, but always confirm eligibility, land records a
 with the official notification, deed or your bank. BGMI, Free Fire, WhatsApp and UPI app names belong
 to their owners; this site is not affiliated with them.</p>
 </div></footer>
-<script src="{u('/assets/qr.js')}" defer></script>
-<script src="{u('/assets/tools.js')}" defer></script>
+<script src="{u('/assets/qr.js')}?v={CONFIG['asset_version']}" defer></script>
+<script src="{u('/assets/tools.js')}?v={CONFIG['asset_version']}" defer></script>
 </body></html>"""
 
 
@@ -360,16 +362,18 @@ Head back to the <a href="{u('/')}">full tool list</a> or try one of these:</p><
 
 
 FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-<rect x="2" y="2" width="36" height="36" rx="9" fill="#f5a300"/>
-<path d="M11 12h18M20 12v16" stroke="#121e4d" stroke-width="4.5" stroke-linecap="round"/>
-<circle cx="29.5" cy="28.5" r="3" fill="#0e7c6b"/></svg>"""
+<rect x="2" y="2" width="36" height="36" rx="9" fill="#000000"/>
+<path d="M11 12h18M20 12v16" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="29.5" cy="28.5" r="3" fill="#ffffff"/></svg>"""
 
 OG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-<rect width="1200" height="630" fill="#1b2a6b"/>
-<rect x="90" y="150" width="150" height="150" rx="32" fill="#f5a300"/>
-<path d="M128 196h74M165 196v66" stroke="#121e4d" stroke-width="17" stroke-linecap="round"/>
-<text x="90" y="420" font-family="Arial, sans-serif" font-size="96" font-weight="800" fill="#ffffff">Tool<tspan fill="#f5a300">Karo</tspan></text>
-<text x="92" y="492" font-family="Arial, sans-serif" font-size="40" fill="#c9d4ff">Free tools that just work — no sign-up, nothing uploaded.</text>
+<rect width="1200" height="630" fill="#000000"/>
+<rect x="90" y="130" width="150" height="150" rx="32" fill="#ffffff"/>
+<path d="M128 176h74M165 176v66" stroke="#000000" stroke-width="17" stroke-linecap="round"/>
+<circle cx="205" cy="246" r="13" fill="#000000"/>
+<text x="90" y="420" font-family="Arial, sans-serif" font-size="96" font-weight="800" fill="#ffffff">ToolKaro</text>
+<rect x="92" y="448" width="180" height="8" fill="#ffffff"/>
+<text x="92" y="522" font-family="Arial, sans-serif" font-size="40" fill="#d4d4d4">Free tools that just work — no sign-up, nothing uploaded.</text>
 </svg>"""
 
 
