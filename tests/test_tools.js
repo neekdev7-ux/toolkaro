@@ -144,5 +144,20 @@ ok(QR.toSVG('test').includes('<svg'), 'QR svg renders');
   }
 })();
 
+// result sharing
+let st = TK.buildShareText('How Many Classes Can I Bunk Calculator', 'Your attendance 81.8%  You can miss 5 more classes');
+eq(st, 'How Many Classes Can I Bunk Calculator: Your attendance 81.8% You can miss 5 more classes', 'share text with result');
+eq(TK.buildShareText('BGMI Stylish Name Generator', ''), 'BGMI Stylish Name Generator — free, no sign-up, runs in your browser.', 'share text page fallback');
+ok(TK.buildShareText('T', 'x'.repeat(300)).length <= 225, 'share text truncated');
+let sl = TK.shareLinks('A & B: 81.8%', 'https://neekdev7-ux.github.io/toolkaro/how-many-classes-can-i-bunk-calculator/');
+ok(sl.whatsapp.startsWith('https://wa.me/?text='), 'whatsapp share base');
+ok(sl.whatsapp.includes(encodeURIComponent('A & B: 81.8%')), 'whatsapp share encodes result');
+ok(sl.whatsapp.includes(encodeURIComponent('https://neekdev7-ux.github.io/toolkaro/')), 'whatsapp share encodes url');
+ok(sl.facebook.includes('facebook.com/sharer/sharer.php?u='), 'facebook share base');
+ok(sl.facebook.includes('quote=' + encodeURIComponent('A & B: 81.8%')), 'facebook share quote');
+ok(sl.x.includes('twitter.com/intent/tweet?text='), 'x share base');
+ok(sl.telegram.includes('t.me/share/url?url='), 'telegram share base');
+ok(!sl.whatsapp.includes('utm_'), 'no tracking params');
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

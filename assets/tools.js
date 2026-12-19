@@ -206,13 +206,32 @@ add('亗' + clean + '亗', 'Plain with frame');
 return out;
 }
 
+/* ---------- result sharing (pure, unit-tested) ---------- */
+function buildShareText(title, resultText) {
+var t = String(title || 'ToolKaro tool').trim();
+var r = String(resultText || '').replace(/\s+/g, ' ').trim();
+if (r.length > 220) r = r.slice(0, 217).trim() + '…';
+return r ? t + ': ' + r : t + ' — free, no sign-up, runs in your browser.';
+}
+function shareLinks(text, url) {
+var e = encodeURIComponent;
+return {
+whatsapp: 'https://wa.me/?text=' + e(text + '\n' + url),
+facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + e(url) + '&quote=' + e(text),
+x: 'https://twitter.com/intent/tweet?text=' + e(text) + '&url=' + e(url),
+telegram: 'https://t.me/share/url?url=' + e(url) + '&text=' + e(text)
+};
+}
+
+
 var api = { parseDate: parseDate, fmtDate: fmtDate, ageOn: ageOn, bornBetween: bornBetween,
 CGPA_PRESETS: CGPA_PRESETS, cgpaToPct: cgpaToPct, pctToCgpa: pctToCgpa,
 marksPercentage: marksPercentage, bestOf5: bestOf5, internalCalc: internalCalc,
 attendance: attendance, LAND_SQFT: LAND_SQFT, landConvert: landConvert, parse712: parse712,
 wordsIndian: wordsIndian, wordsIntl: wordsIntl, amountInWords: amountInWords,
 upiLink: upiLink, waLink: waLink, dateDuration: dateDuration, cupsToGrams: cupsToGrams,
-stylishNames: stylishNames, charCount: charCount};
+stylishNames: stylishNames, charCount: charCount,
+buildShareText: buildShareText, shareLinks: shareLinks};
 if (typeof module!== 'undefined' && module.exports) module.exports = api;
 global.TK = api;
 
@@ -495,6 +514,57 @@ function unitName(u) {
 return { sqft: 'sq ft', sqm: 'sq m', cent: 'cent', are: 'are', acre: 'acre', marla: 'marla',
 kanal: 'kanal', gaj: 'gaj (sq yd)', guntha: 'guntha', hectare: 'hectare'}[u] || u;
 }
+
+/* ---------- share bar wiring ---------- */
+function initShare() {
+document.querySelectorAll('[data-share]').forEach(function (bar) {
+var title = bar.getAttribute('data-share-title') || document.title;
+var status = bar.querySelector('[data-share-status]');
+var nativeBtn = bar.querySelector('[data-share-native]');
+var copyBtn = bar.querySelector('[data-share-copy]');
+function resultText() {
+var main = document.querySelector('.result .result-main');
+if (main) return main.innerText || main.textContent;
+var name = document.querySelector('.result .name-item .name-text');
+if (name) return 'Stylish name: ' + (name.innerText || name.textContent);
+return '';
+}
+function current() {
+var r = resultText();
+return { text: buildShareText(title, r), url: location.href, hasResult: !!r };
+}
+function update() {
+var c = current();
+var links = shareLinks(c.text, c.url);
+bar.querySelectorAll('[data-share-net]').forEach(function (a) {
+a.href = links[a.getAttribute('data-share-net')] || '#';
+});
+if (status) status.textContent = c.hasResult
+? 'Your result is ready — send it to WhatsApp, Facebook or anywhere.'
+: 'Calculate first, then send the answer to WhatsApp, Facebook or anywhere.';
+}
+if (nativeBtn) {
+if (navigator.share) {
+nativeBtn.hidden = false;
+nativeBtn.addEventListener('click', function () {
+var c = current();
+navigator.share({ title: title, text: c.text, url: c.url }).catch(function () {});
+});
+} else nativeBtn.remove();
+}
+if (copyBtn) copyBtn.addEventListener('click', function () {
+var c = current(); copyText(c.text + '\n' + c.url, copyBtn);
+});
+var result = document.querySelector('.result');
+if (result && typeof MutationObserver !== 'undefined') {
+new MutationObserver(update).observe(result, { childList: true, subtree: true, characterData: true });
+}
+document.addEventListener('input', function () { setTimeout(update, 0); });
+update();
+});
+}
+initShare();
+
 
 document.querySelectorAll('form.tool').forEach(function (form) {
 initRows(form);
