@@ -16,6 +16,8 @@ CONFIG = {
     "brand": "ToolKaro",
     # GitHub Pages URL; swap to a custom domain here if bought later, then re-run build.py.
     "domain": "https://neekdev7-ux.github.io/toolkaro",
+    # Path prefix for GitHub Pages project site; set to "" when moving to a custom domain root.
+    "base_path": "/toolkaro",
     # TODO(Neil): replace with a real mailbox you control.
     "contact_email": "contact@example.com",
     "updated": "2026-12-20",
@@ -80,6 +82,11 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+def u(path):
+    """Prefix an internal root-absolute path with CONFIG base_path (e.g. /toolkaro)."""
+    return CONFIG["base_path"].rstrip("/") + path
+
+
 LOGO_SVG = """<svg class="mark" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
 <rect x="2" y="2" width="36" height="36" rx="9" fill="#f5a300"/>
 <path d="M11 12h18M20 12v16" stroke="#121e4d" stroke-width="4.5" stroke-linecap="round"/>
@@ -127,8 +134,8 @@ def head(title, meta, path, jsonld=None):
 <meta property="og:url" content="{esc(url)}">
 <meta property="og:image" content="{domain}/assets/og.svg">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="{u('/assets/favicon.svg')}" type="image/svg+xml">
+<link rel="stylesheet" href="{u('/assets/style.css')}">
 {ads}{ga}
 {ld}
 </head>
@@ -137,10 +144,10 @@ def head(title, meta, path, jsonld=None):
 
 def header():
     return f"""<header class="site-header"><div class="wrap">
-<a class="logo" href="/">{LOGO_SVG}<span>Tool<span class="karo">Karo</span></span></a>
+<a class="logo" href="{u('/')}">{LOGO_SVG}<span>Tool<span class="karo">Karo</span></span></a>
 <p class="tagline">Free tools that just work — no sign-up, nothing uploaded.</p>
 <nav class="site-nav" aria-label="Main">
-<a href="/">All tools</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+<a href="{u('/')}">All tools</a><a href="{u('/about/')}">About</a><a href="{u('/contact/')}">Contact</a>
 </nav></div></header>{RULE_SVG}"""
 
 
@@ -148,7 +155,7 @@ def footer(pages):
     student = [p for p in pages if p["category"] == "Student & exam tools"][:5]
     others = [p for p in pages if p["category"] != "Student & exam tools"][:5]
     def links(items):
-        return "\n".join(f'<li><a href="/{p["slug"]}/">{esc(p["h1"])}</a></li>' for p in items)
+        return "\n".join(f'<li><a href="{u('/' + p["slug"] + '/')}">{esc(p["h1"])}</a></li>' for p in items)
     return f"""<footer class="site-footer"><div class="wrap">
 <div class="footer-grid">
 <div><h2>{esc(CONFIG['brand'])}</h2>
@@ -156,16 +163,16 @@ def footer(pages):
 Every tool runs in your browser — your numbers, names and UPI ID never leave your phone.</p></div>
 <div><h2>Student tools</h2><ul>{links(student)}</ul></div>
 <div><h2>More tools</h2><ul>{links(others)}
-<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li>
-<li><a href="/terms/">Terms</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+<li><a href="{u('/about/')}">About</a></li><li><a href="{u('/privacy/')}">Privacy</a></li>
+<li><a href="{u('/terms/')}">Terms</a></li><li><a href="{u('/contact/')}">Contact</a></li></ul></div>
 </div>
 <p class="footer-note">© 2026 {esc(CONFIG['brand'])}. Formulas are checked against official sources where
 available and dated on each page, but always confirm eligibility, land records and payment details
 with the official notification, deed or your bank. BGMI, Free Fire, WhatsApp and UPI app names belong
 to their owners; this site is not affiliated with them.</p>
 </div></footer>
-<script src="/assets/qr.js" defer></script>
-<script src="/assets/tools.js" defer></script>
+<script src="{u('/assets/qr.js')}" defer></script>
+<script src="{u('/assets/tools.js')}" defer></script>
 </body></html>"""
 
 
@@ -201,14 +208,14 @@ def tool_page(p, pages):
     faq = "\n".join(
         f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in p["faq"])
     related = "\n".join(
-        f'<a class="tool-card {CAT_CLASS[by_slug[s]["category"]]}" href="/{s}/">'
+        f'<a class="tool-card {CAT_CLASS[by_slug[s]["category"]]}" href="{u('/' + s + '/')}">'
         f'<h3>{esc(by_slug[s]["h1"])}</h3><p>{esc(BLURBS[s])}</p></a>'
         for s in p["related"] if s in by_slug)
     return f"""{head(p['title'], p['meta'], path, jsonld)}
 {header()}
 <main class="wrap">
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> ›
-<a href="/#{CAT_CLASS[p['category']]}">{esc(p['category'])}</a> › {esc(p['h1'])}</nav>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="{u('/')}">Home</a> ›
+<a href="{u('/#' + CAT_CLASS[p['category']])}">{esc(p['category'])}</a> › {esc(p['h1'])}</nav>
 <h1>{esc(p['h1'])}</h1>
 <p class="intro">{p['intro']}</p>
 <p class="trust">{SHIELD_SVG} Runs in your browser — nothing you type is uploaded or stored.</p>
@@ -237,7 +244,7 @@ def home_page(pages):
                 continue
             search_text = (p["h1"] + " " + p["keyword"] + " " + BLURBS[p["slug"]]).lower()
             cards.append(
-                f'<a class="tool-card {cls}" data-cat="{cls}" data-search="{esc(search_text)}" href="/{p["slug"]}/">'
+                f'<a class="tool-card {cls}" data-cat="{cls}" data-search="{esc(search_text)}" href="{u('/' + p["slug"] + '/')}">'
                 f'<h3>{esc(p["h1"])}</h3><p>{esc(BLURBS[p["slug"]])}</p></a>')
         sections.append(f"""<section class="cat-section" id="{cls}"><h2>{esc(name)}</h2>
 <p class="cat-sub">{esc(sub)}</p><div class="tool-grid">{''.join(cards)}</div></section>""")
@@ -276,7 +283,7 @@ def static_page(slug, title, meta, h1, body_html, pages):
     return f"""{head(title, meta, f'/{slug}/')}
 {header()}
 <main class="wrap">
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › {esc(h1)}</nav>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="{u('/')}">Home</a> › {esc(h1)}</nav>
 <h1>{esc(h1)}</h1>
 <div class="content">{body_html}</div>
 <p class="updated">Last updated: {CONFIG['updated_human']}</p>
@@ -344,8 +351,8 @@ will ever ask for them.</p></section>"""
 
 
 def not_found(pages):
-    body = """<section><p>That page does not exist — it may have moved, or the link had a typo.
-Head back to the <a href="/">full tool list</a> or try one of these:</p></section>"""
+    body = f"""<section><p>That page does not exist — it may have moved, or the link had a typo.
+Head back to the <a href="{u('/')}">full tool list</a> or try one of these:</p></section>"""
     page = static_page("404", "Page Not Found | ToolKaro",
                        "This page does not exist. Browse all free ToolKaro calculators and generators.",
                        "Page not found", body, pages)

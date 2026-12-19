@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Serve the built site locally and verify pages, links, SEO tags, JSON-LD."""
+"""Serve the built site under /toolkaro/ (GitHub Pages subpath) and verify pages, links, SEO tags, JSON-LD."""
 import functools
 import http.server
 import json
@@ -9,12 +9,15 @@ import threading
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-os.chdir(ROOT)
-handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
+# Serve the PARENT dir so the site lives at /toolkaro/ like GitHub Pages project sites.
+PARENT = os.path.dirname(ROOT)
+assert os.path.basename(ROOT) == "toolkaro", ROOT
+os.chdir(PARENT)
+handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=PARENT)
 server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
 port = server.server_address[1]
 threading.Thread(target=server.serve_forever, daemon=True).start()
-BASE = f"http://127.0.0.1:{port}"
+BASE = f"http://127.0.0.1:{port}/toolkaro"
 
 pages = ["/"] + [f"/{d}/" for d in sorted(os.listdir(ROOT))
                  if os.path.isfile(os.path.join(ROOT, d, "index.html"))]
@@ -48,12 +51,14 @@ for path in pages:
             failures.append(f"{path}: invalid JSON-LD {e}")
     words = len(re.sub(r"<[^>]+>", " ", body).split())
     print(f"{path:55s} 200  words={words:5d}  meta={metas.get(path, 0)}")
-    for href in re.findall(r'href="(/[^"#]*)"', body):
+    for href in re.findall(r'(?:href|src)="(/[^"#]*)"', body):
+        if not (href == "/toolkaro" or href.startswith("/toolkaro/")):
+            failures.append(f"{path}: root-absolute link missing /toolkaro prefix: {href}")
         all_links.add(href)
 
 for link in sorted(all_links):
     try:
-        with urllib.request.urlopen(BASE + link, timeout=5) as r:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}" + link, timeout=5) as r:
             if r.status != 200:
                 failures.append(f"link {link}: status {r.status}")
     except Exception as e:

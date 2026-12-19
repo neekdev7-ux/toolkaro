@@ -33,7 +33,8 @@ python3 tests/check_site.py # serves locally; checks 200s, links, titles, JSON-L
 ## Placeholder swaps before going live (all in `build.py` CONFIG)
 
 1. `domain` — set to `https://neekdev7-ux.github.io/toolkaro` (GitHub Pages).
-   If a custom domain is bought later, swap it here and re-run `python3 build.py`.
+   If a custom domain is bought later, swap it here, set `base_path` to `""`
+   (currently `"/toolkaro"` for the GitHub Pages project subpath), and re-run `python3 build.py`.
 2. `contact_email` — currently `contact@example.com`. Replace with a mailbox you control.
 3. `adsense_id` / `ga4_id` — empty. Paste after AdSense approval / GA4 setup;
    ad slots are already reserved as commented placeholders in every tool page.
