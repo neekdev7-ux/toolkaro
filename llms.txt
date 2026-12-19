@@ -1,0 +1,30 @@
+# ToolKaro
+
+Free browser-based calculators and generators for India + global users.
+Every tool runs client-side; formulas and sources are shown on each page.
+
+## Tools
+- [Age Calculator for Government Exam](https://neekdev7-ux.github.io/toolkaro/age-calculator-for-government-exam/): Exact age on the cut-off date, with min/max limit check and born-between dates.
+- [GPA to Percentage in India](https://neekdev7-ux.github.io/toolkaro/gpa-to-percentage-india/): CBSE, Anna, VTU, JNTUH, AKTU and custom formulas — plus percentage back to CGPA.
+- [CGPA to Percentage Calculator for VTU](https://neekdev7-ux.github.io/toolkaro/cgpa-to-percentage-calculator-vtu/): Both VTU scheme formulas: CGPA x 10 and (CGPA - 0.75) x 10, with table.
+- [CGPA to Percentage Calculator for Anna University](https://neekdev7-ux.github.io/toolkaro/cgpa-to-percentage-calculator-anna-university/): Anna University CGPA x 10 conversion with ready table.
+- [Percentage Calculator for Exam Marks](https://neekdev7-ux.github.io/toolkaro/percentage-calculator-for-exam-marks/): Subject-wise marks to percentage, plus marks needed for your target.
+- [Best of 5 Percentage Calculator for CBSE](https://neekdev7-ux.github.io/toolkaro/best-of-5-percentage-calculator-cbse/): CBSE Class 10 best-of-five by the official rule or school convention.
+- [Internal Marks Calculator](https://neekdev7-ux.github.io/toolkaro/internal-marks-calculator/): Weighted internals and the external marks you need to reach your target.
+- [How Many Classes Can I Bunk Calculator](https://neekdev7-ux.github.io/toolkaro/how-many-classes-can-i-bunk-calculator/): Your attendance buffer at 75% or 85%, per subject, before you skip.
+- [BGMI Stylish Name Generator](https://neekdev7-ux.github.io/toolkaro/bgmi-stylish-name-generator/): Stylish BGMI names counted against the 14-character limit. Tap to copy.
+- [Stylish Name Generator for Free Fire](https://neekdev7-ux.github.io/toolkaro/stylish-name-generator-free-fire/): Free Fire stylish names that fit 12 characters, frames included.
+- [UPI Payment Link Generator with Amount](https://neekdev7-ux.github.io/toolkaro/upi-payment-link-generator/): Payment link with fixed amount plus a printable QR for your counter.
+- [QR Code Generator for WhatsApp Link](https://neekdev7-ux.github.io/toolkaro/qr-code-generator-for-whatsapp-link/): wa.me chat link with prefilled message, plus QR code download.
+- [Cent to Square Feet Converter for Kerala](https://neekdev7-ux.github.io/toolkaro/cent-to-square-feet-converter-kerala/): Cent, are and acre conversions, plus plot length x width to cents.
+- [Marla to Square Feet Converter](https://neekdev7-ux.github.io/toolkaro/marla-to-square-feet-converter/): Revenue marla (272.25) and society marla (225), kanal and gaj included.
+- [Guntha to Square Feet Converter for Maharashtra](https://neekdev7-ux.github.io/toolkaro/guntha-to-square-feet-converter-maharashtra/): Guntha conversions and a 7/12 record area parser.
+- [Number to Words Converter for Rupees](https://neekdev7-ux.github.io/toolkaro/number-to-words-converter-rupees/): Rupees and paise in words, Indian lakh/crore system, cheque-ready.
+- [Cooking Measurement Converter: Cups to Grams](https://neekdev7-ux.github.io/toolkaro/cooking-measurement-converter-cups-to-grams/): Cups to grams by ingredient — atta, maida, rice, sugar and more.
+- [Date Duration Calculator](https://neekdev7-ux.github.io/toolkaro/date-duration-calculator/): Years, months, days, weeks and business days between two dates.
+
+## Pages
+- [About](https://neekdev7-ux.github.io/toolkaro/about/)
+- [Privacy](https://neekdev7-ux.github.io/toolkaro/privacy/)
+- [Terms](https://neekdev7-ux.github.io/toolkaro/terms/)
+- [Contact](https://neekdev7-ux.github.io/toolkaro/contact/)

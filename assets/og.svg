@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#1b2a6b"/>
+<rect x="90" y="150" width="150" height="150" rx="32" fill="#f5a300"/>
+<path d="M128 196h74M165 196v66" stroke="#121e4d" stroke-width="17" stroke-linecap="round"/>
+<text x="90" y="420" font-family="Arial, sans-serif" font-size="96" font-weight="800" fill="#ffffff">Tool<tspan fill="#f5a300">Karo</tspan></text>
+<text x="92" y="492" font-family="Arial, sans-serif" font-size="40" fill="#c9d4ff">Free tools that just work — no sign-up, nothing uploaded.</text>
+</svg>
