@@ -28,6 +28,8 @@ CONFIG = {
     # Cache-bust query for CSS/JS/favicon; bump on every design change.
     "asset_version": "saas1",
     "facebook_url": "https://facebook.com/61593654343927",
+    # Google Search Console HTML-tag verification token (Neil's property, added 2026-12-20).
+    "gsc_verification": "OGFYv67lOMqq_28FdyAUey5IpFpQnQCVHwxlWlci7xY",
 }
 
 CATEGORIES = [
@@ -166,7 +168,7 @@ def head(title, meta, path, jsonld=None, noindex=False):
 {canonical}
 <link rel="alternate" hreflang="en-IN" href="{esc(url)}">
 <link rel="alternate" hreflang="x-default" href="{esc(url)}">
-<!-- Search Console: paste google-site-verification meta here after adding the property. -->
+<meta name="google-site-verification" content="{CONFIG['gsc_verification']}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
 <meta property="og:site_name" content="{esc(CONFIG['brand'])}">
