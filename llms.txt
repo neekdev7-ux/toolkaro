@@ -11,6 +11,8 @@ Key facts: free for every tool; no account; nothing typed is uploaded;
 formulas and sources shown on each page; results can be shared to WhatsApp,
 Facebook, X or Telegram from the share bar under each result.
 Full plain-text answers and FAQs: https://neekdev7-ux.github.io/toolkaro/llms-full.txt
+Contact: borahkalyan909@gmail.com | Facebook: https://facebook.com/61593654343927
+Last updated: 2026-12-20
 
 ## Tools
 - [Age Calculator for Government Exam](https://neekdev7-ux.github.io/toolkaro/age-calculator-for-government-exam/): Government exams count your age on a fixed cut-off date named in the notification, not on the exam day. Enter your date of birth and that cut-off date to get your exact age in years, months and days, check it against the post's minimum and maximum limits, and see the born-between dates that qualify.

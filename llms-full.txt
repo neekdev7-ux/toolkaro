@@ -3,6 +3,7 @@
 Free browser-based calculators and generators for India + global users.
 Every tool runs client-side; nothing typed is uploaded or stored.
 Last updated: 2026-12-20
+Contact: borahkalyan909@gmail.com
 
 ## Age Calculator for Government Exam
 URL: https://neekdev7-ux.github.io/toolkaro/age-calculator-for-government-exam/

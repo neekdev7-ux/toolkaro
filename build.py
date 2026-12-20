@@ -27,7 +27,7 @@ CONFIG = {
     "adsense_id": "",
     "ga4_id": "",
     # Cache-bust query for CSS/JS/favicon; bump on every design change.
-    "asset_version": "aeo1",
+    "asset_version": "aeo2",
     "facebook_url": "https://facebook.com/61593654343927",
     # Google Search Console HTML-tag verification token (Neil's property, added 2026-12-20).
     "gsc_verification": "OGFYv67lOMqq_28FdyAUey5IpFpQnQCVHwxlWlci7xY",
@@ -143,6 +143,10 @@ def org_schema():
     return {"@context": "https://schema.org", "@type": "Organization",
             "name": CONFIG["brand"], "url": CONFIG["domain"] + "/",
             "logo": CONFIG["domain"] + "/assets/og.svg",
+            "email": CONFIG["contact_email"],
+            "contactPoint": {"@type": "ContactPoint",
+                             "email": CONFIG["contact_email"],
+                             "contactType": "customer support"},
             "sameAs": [CONFIG["facebook_url"]]}
 
 
@@ -257,7 +261,8 @@ def footer(pages, scripts="tools"):
 <div><p class="footer-brand">{esc(CONFIG['brand'])}</p>
 <p>Free calculators and generators for students, shops and everyday jobs in India and beyond.
 Every tool runs in your browser — your numbers, names and UPI ID never leave your phone.</p>
-<a class="fb-link" href="{CONFIG['facebook_url']}" target="_blank" rel="noopener">{FB_SVG} Follow on Facebook</a></div>
+<a class="fb-link" href="{CONFIG['facebook_url']}" target="_blank" rel="noopener">{FB_SVG} Follow on Facebook</a>
+<p class="footer-email">Email: <a href="mailto:{CONFIG['contact_email']}">{CONFIG['contact_email']}</a></p></div>
 <div><p class="footer-h">Categories</p><ul>{cats}</ul></div>
 <div><p class="footer-h">Popular tools</p><ul>{popular}</ul></div>
 <div><p class="footer-h">Company</p><ul>
@@ -313,7 +318,7 @@ def tool_page(p, pages):
     sections = "\n".join(
         f"<section><h2>{esc(h2)}</h2>{wrap_tables(body)}</section>" for h2, body in p["sections"])
     faq = "\n".join(
-        f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in p["faq"])
+        f"<details><summary><h3>{esc(q)}</h3></summary><p>{esc(a)}</p></details>" for q, a in p["faq"])
     related = "\n".join(
         f'<a class="tool-card {CAT_CLASS[by_slug[s]["category"]]}" href="{u('/' + s + '/')}">'
         f'<h3>{esc(by_slug[s]["h1"])}</h3><p>{esc(BLURBS[s])}</p></a>'
@@ -379,12 +384,20 @@ def home_page(pages):
          "inLanguage": "en-IN", "dateModified": CONFIG["updated"],
          "author": org_schema(), "publisher": org_schema()},
         org_schema(),
+        {"@context": "https://schema.org", "@type": "WebPage",
+         "name": title, "url": CONFIG["domain"] + "/", "inLanguage": "en-IN",
+         "description": meta, "dateModified": CONFIG["updated"],
+         "author": org_schema(), "publisher": org_schema(),
+         "speakable": {"@type": "SpeakableSpecification",
+                       "cssSelector": [".direct-answer", ".faq details p"]}},
         {"@context": "https://schema.org", "@type": "FAQPage",
+         "inLanguage": "en-IN", "dateModified": CONFIG["updated"],
+         "author": org_schema(),
          "mainEntity": [{"@type": "Question", "name": q,
                          "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in home_faq]},
     ]
     faq_html = "\n".join(
-        f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in home_faq)
+        f"<details><summary><h3>{esc(q)}</h3></summary><p>{esc(a)}</p></details>" for q, a in home_faq)
     return f"""{head(title, meta, "/", jsonld)}
 {header()}
 <main class="wrap">
@@ -412,6 +425,11 @@ Pick a tool — it runs entirely on your phone, with the formula shown right bel
 <a class="btn small" href="{u('/how-many-classes-can-i-bunk-calculator/')}">Try the bunk calculator</a>
 </div></div>
 </section>
+<section class="direct-answer" aria-label="Quick answer"><h2>Quick answer</h2>
+<p>ToolKaro is a free collection of 18 browser-based calculators and generators for students,
+shops, plot buyers and gamers in India. Every tool is free, needs no sign-up or app install,
+and runs entirely on your phone: marks, dates of birth, UPI IDs and phone numbers are never
+uploaded or stored. Each page shows its formula, a worked example and its source.</p></section>
 <div class="toolbar" id="all-tools">
 <div class="search-box">{SEARCH_SVG}
 <input type="search" data-tool-search placeholder="Search tools — try CGPA, bunk, UPI, marla…"
@@ -845,6 +863,8 @@ def main():
             "formulas and sources shown on each page; results can be shared to WhatsApp,",
             "Facebook, X or Telegram from the share bar under each result.",
             f"Full plain-text answers and FAQs: {domain}/llms-full.txt",
+            f"Contact: {CONFIG['contact_email']} | Facebook: {CONFIG['facebook_url']}",
+            f"Last updated: {CONFIG['updated']}",
             "",
             "## Tools"]
     for p in pages:
@@ -855,7 +875,8 @@ def main():
     full = [f"# {CONFIG['brand']} - full answers", "",
             "Free browser-based calculators and generators for India + global users.",
             "Every tool runs client-side; nothing typed is uploaded or stored.",
-            f"Last updated: {CONFIG['updated']}", ""]
+            f"Last updated: {CONFIG['updated']}",
+            f"Contact: {CONFIG['contact_email']}", ""]
     for p in pages:
         full += [f"## {p['h1']}", f"URL: {domain}/{p['slug']}/", "",
                  ANSWERS[p["slug"]], "", "Frequently asked questions:"]

@@ -346,3 +346,7 @@ input[type="checkbox"]{width:24px;height:24px;flex:none;accent-color:var(--bw-10
   border-radius:12px;padding:14px 18px;margin:0 0 16px;max-width:68ch;background:var(--surface)}
 .direct-answer h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 6px;color:var(--bw-1000)}
 .direct-answer p{margin:0;font-size:1rem;line-height:1.55;overflow-wrap:break-word}
+
+.faq summary h3{display:inline;font-size:1rem;margin:0}
+.footer-email{margin:10px 0 0;overflow-wrap:anywhere}
+.footer-email a{color:inherit;text-decoration:underline}
