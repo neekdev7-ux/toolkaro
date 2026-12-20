@@ -27,7 +27,7 @@ CONFIG = {
     "adsense_id": "",
     "ga4_id": "",
     # Cache-bust query for CSS/JS/favicon; bump on every design change.
-    "asset_version": "fix2",
+    "asset_version": "aeo1",
     "facebook_url": "https://facebook.com/61593654343927",
     # Google Search Console HTML-tag verification token (Neil's property, added 2026-12-20).
     "gsc_verification": "OGFYv67lOMqq_28FdyAUey5IpFpQnQCVHwxlWlci7xY",
@@ -66,6 +66,30 @@ BLURBS = {
     "number-to-words-converter-rupees": "Rupees and paise in words, Indian lakh/crore system, cheque-ready.",
     "cooking-measurement-converter-cups-to-grams": "Cups to grams by ingredient — atta, maida, rice, sugar and more.",
     "date-duration-calculator": "Years, months, days, weeks and business days between two dates.",
+}
+
+# Direct answers (AEO): one self-contained 40-80 word answer per tool page,
+# written only from facts/formulas already on that page. Rendered visibly near
+# the top, reused in llms.txt / llms-full.txt, and marked Speakable.
+ANSWERS = {
+    "age-calculator-for-government-exam": "Government exams count your age on a fixed cut-off date named in the notification, not on the exam day. Enter your date of birth and that cut-off date to get your exact age in years, months and days, check it against the post's minimum and maximum limits, and see the born-between dates that qualify.",
+    "gpa-to-percentage-india": "India has no single CGPA to percentage formula. CBSE multiplies CGPA by 9.5, Anna University and AKTU multiply by 10, and VTU and JNTUH use scheme variants such as (CGPA - 0.75) x 10. Use the formula issued by the board or university that awarded your CGPA, and this converter applies each one correctly.",
+    "cgpa-to-percentage-calculator-vtu": "VTU percentage depends on your scheme: the 2021 and 2022 schemes use percentage = CGPA x 10, while the 2015, 2017 and 2018 schemes use percentage = (CGPA - 0.75) x 10. Pick your scheme in the calculator, enter your CGPA, and it converts with the right formula and shows a ready table.",
+    "cgpa-to-percentage-calculator-anna-university": "Anna University percentage = CGPA x 10, as stated in clause 15.5.3 of Regulations 2021. Nothing is subtracted before multiplying, so a CGPA of 8.36 is 83.6 percent and 6.75 is 67.5 percent. Enter your CGPA for the instant conversion, or use the ready table on this page.",
+    "percentage-calculator-for-exam-marks": "Exam percentage = total marks obtained divided by total maximum marks, multiplied by 100. For example, 413 out of 500 is 82.6 percent. Enter subject-wise marks to get your weighted percentage, and add a target percentage to see exactly how many more marks that target needs.",
+    "best-of-5-percentage-calculator-cbse": "CBSE does not print one overall Class 10 percentage. Its 10 January 2025 skill-education circular says best five including two languages plus the best three remaining subjects, including a skill subject, can be considered. This calculator counts that official mode, plus English plus best 4, plain best 5, and all subjects.",
+    "internal-marks-calculator": "Each internal component contributes marks scored divided by its maximum, multiplied by its weight: 18 out of 20 in a 10 percent component gives 9 marks toward 100. Add every component with its weight to see your internal contribution and the external exam marks needed to reach your target total.",
+    "how-many-classes-can-i-bunk-calculator": "Classes you can miss at 75 percent attendance = floor(attended / 0.75 - total classes). Attending 45 of 55 classes gives floor(60 - 55) = 5 classes, leaving exactly 75 percent. Enter attended and total classes to see your buffer at 75 or 85 percent, or how many you must attend to recover.",
+    "bgmi-stylish-name-generator": "BGMI names are widely reported to allow 14 characters, including symbols, spaces and any clan tag, though Krafton has not published an official limit. Type your name here to get stylish small-caps, bold and symbol-frame ideas counted against that 14-character limit, then tap to copy and confirm on the rename screen.",
+    "stylish-name-generator-free-fire": "Free Fire nicknames are widely reported to allow 3 to 12 characters, including symbols, spaces and frame characters. Enter your name to generate stylish small-caps and framed ideas that fit 12 characters with the fit filter on, tap to copy your favourite, and confirm the count on the in-game rename screen.",
+    "upi-payment-link-generator": "A UPI payment link opens the customer's own UPI app with your UPI ID, name, amount and note prefilled; the payer can usually still edit the amount, so always confirm receipt in your account. Enter your details to create a free link and printable QR for WhatsApp, Instagram or your shop counter.",
+    "qr-code-generator-for-whatsapp-link": "A WhatsApp wa.me link or QR code opens a chat with your number directly, so customers message you without saving your number first. Enter your number and an optional prefilled message to get a free tappable link and downloadable QR for your shop counter, Instagram bio, packaging or visiting card.",
+    "cent-to-square-feet-converter-kerala": "One cent = 435.6 square feet, because a cent is one hundredth of an acre of 43,560 square feet; it is also about 40.47 square metres. Multiply cents by 435.6 for square feet, or enter a plot's length and width here to convert between cent, are, acre and square feet.",
+    "marla-to-square-feet-converter": "One revenue marla in Punjab and Haryana = 272.25 square feet, equal to 30.25 square yards or gaj, while some colonies use a 225 square feet marla. Check which value your sale deed follows, then convert marla, kanal, gaj, square metres and acre instantly with the table on this page.",
+    "guntha-to-square-feet-converter-maharashtra": "One guntha = 1,089 square feet, a 33 by 33 feet square, equal to 121 square yards, about 101.17 square metres, and one fortieth of an acre. Convert guntha to square feet, are, hectare and acre here, with a helper for reading the hectare.are area on a 7/12 extract.",
+    "number-to-words-converter-rupees": "One lakh = 1,00,000 and one crore = 1,00,00,000 in the Indian system, which groups the first comma after three digits and then every two digits. Enter any amount to get rupees and paise in words in Indian lakh-crore or international style, in cheque-ready Rupees Only format.",
+    "cooking-measurement-converter-cups-to-grams": "There is no single cups to grams conversion, because a cup measures volume and grams measure weight: a cup of flour is about 120 grams, sugar about 200 grams and honey about 340 grams. Pick your ingredient first, then type in either box to convert cups to grams or grams to cups.",
+    "date-duration-calculator": "The duration between two dates can be read as total days for deadlines, or as a calendar breakdown of years, months and remaining days for ages and tenures. Pick a start and end date to get both, plus weeks and business days, with leap years handled and an option to include the end date.",
 }
 
 ORDER = list(BLURBS.keys())
@@ -184,6 +208,8 @@ def head(title, meta, path, jsonld=None, noindex=False):
 <meta property="og:image" content="{domain}/assets/og.svg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:updated_time" content="{CONFIG['updated']}T00:00:00+05:30">
+<meta property="article:modified_time" content="{CONFIG['updated']}T00:00:00+05:30">
 <meta property="og:image:alt" content="ToolKaro — free online tools that run in your browser">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
@@ -265,10 +291,17 @@ def tool_page(p, pages):
          "name": p["h1"], "url": url, "applicationCategory": "UtilitiesApplication",
          "operatingSystem": "Any", "browserRequirements": "Requires JavaScript",
          "isAccessibleForFree": True, "inLanguage": "en-IN", "description": p["meta"],
-         "publisher": org_schema(),
+         "publisher": org_schema(), "author": org_schema(),
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"},
          "dateModified": CONFIG["updated"]},
-        {"@context": "https://schema.org", "@type": "FAQPage",
+        {"@context": "https://schema.org", "@type": "WebPage",
+         "name": p["h1"], "url": url, "inLanguage": "en-IN",
+         "description": ANSWERS[p["slug"]], "dateModified": CONFIG["updated"],
+         "author": org_schema(), "publisher": org_schema(),
+         "speakable": {"@type": "SpeakableSpecification",
+                       "cssSelector": [".direct-answer", ".faq details p"]}},
+        {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en-IN",
+         "dateModified": CONFIG["updated"], "author": org_schema(),
          "mainEntity": [{"@type": "Question", "name": q,
                          "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]},
         {"@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -292,6 +325,7 @@ def tool_page(p, pages):
 <a href="{u('/#' + CAT_CLASS[p['category']])}">{esc(p['category'])}</a> › {esc(p['h1'])}</nav>
 <h1>{esc(p['h1'])}</h1>
 <p class="intro">{p['intro']}</p>
+<section class="direct-answer" aria-label="Quick answer"><h2>Quick answer</h2><p>{esc(ANSWERS[p['slug']])}</p></section>
 <p class="trust">{SHIELD_SVG} Runs in your browser — nothing you type is uploaded or stored.</p>
 <div class="app-shell">
 {p['tool_html']}
@@ -342,7 +376,8 @@ def home_page(pages):
     jsonld = [
         {"@context": "https://schema.org", "@type": "WebSite",
          "name": CONFIG["brand"], "url": CONFIG["domain"] + "/",
-         "inLanguage": "en-IN", "publisher": org_schema()},
+         "inLanguage": "en-IN", "dateModified": CONFIG["updated"],
+         "author": org_schema(), "publisher": org_schema()},
         org_schema(),
         {"@context": "https://schema.org", "@type": "FAQPage",
          "mainEntity": [{"@type": "Question", "name": q,
@@ -790,16 +825,43 @@ def main():
         sitemap.append(f"<url><loc>{domain}{u}</loc><lastmod>{CONFIG['updated']}</lastmod></url>")
     sitemap.append("</urlset>")
     write("sitemap.xml", "\n".join(sitemap) + "\n")
-    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {domain}/sitemap.xml\n")
+    ai_bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-Web",
+               "PerplexityBot", "Google-Extended", "CCBot", "Applebot-Extended",
+               "Meta-ExternalAgent"]
+    robots = ["User-agent: *", "Allow: /", ""]
+    for bot in ai_bots:
+        robots += [f"User-agent: {bot}", "Allow: /", ""]
+    robots.append(f"Sitemap: {domain}/sitemap.xml")
+    write("robots.txt", "\n".join(robots) + "\n")
     llms = [f"# {CONFIG['brand']}", "",
-            "Free browser-based calculators and generators for India + global users.",
-            "Every tool runs client-side; formulas and sources are shown on each page.", "",
+            "ToolKaro is a free collection of 18 browser-based calculators and generators,",
+            "built mainly for students, shops, plot buyers and gamers in India, with everyday",
+            "converters for global users. Every tool is free, needs no sign-up or app install,",
+            "and runs entirely in the browser: marks, dates of birth, UPI IDs and phone numbers",
+            "are never uploaded or stored. Each page shows its formula, a worked example, the",
+            "official source where one exists, and its last-updated date.",
+            "",
+            "Key facts: free for every tool; no account; nothing typed is uploaded;",
+            "formulas and sources shown on each page; results can be shared to WhatsApp,",
+            "Facebook, X or Telegram from the share bar under each result.",
+            f"Full plain-text answers and FAQs: {domain}/llms-full.txt",
+            "",
             "## Tools"]
     for p in pages:
-        llms.append(f"- [{p['h1']}]({domain}/{p['slug']}/): {BLURBS[p['slug']]}")
+        llms.append(f"- [{p['h1']}]({domain}/{p['slug']}/): {ANSWERS[p['slug']]}")
     llms += ["", "## Pages", f"- [About]({domain}/about/)", f"- [Privacy]({domain}/privacy/)",
              f"- [Terms]({domain}/terms/)", f"- [Contact]({domain}/contact/)"]
     write("llms.txt", "\n".join(llms) + "\n")
+    full = [f"# {CONFIG['brand']} - full answers", "",
+            "Free browser-based calculators and generators for India + global users.",
+            "Every tool runs client-side; nothing typed is uploaded or stored.",
+            f"Last updated: {CONFIG['updated']}", ""]
+    for p in pages:
+        full += [f"## {p['h1']}", f"URL: {domain}/{p['slug']}/", "",
+                 ANSWERS[p["slug"]], "", "Frequently asked questions:"]
+        for q, a in p["faq"]:
+            full += [f"Q: {html.unescape(q)}", f"A: {html.unescape(a)}", ""]
+    write("llms-full.txt", "\n".join(full) + "\n")
     print(f"Built {len(written)} HTML pages + sitemap/robots/llms")
     for w in written:
         print(" ", w)

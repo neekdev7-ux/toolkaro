@@ -1,0 +1,384 @@
+# ToolKaro - full answers
+
+Free browser-based calculators and generators for India + global users.
+Every tool runs client-side; nothing typed is uploaded or stored.
+Last updated: 2026-12-20
+
+## Age Calculator for Government Exam
+URL: https://neekdev7-ux.github.io/toolkaro/age-calculator-for-government-exam/
+
+Government exams count your age on a fixed cut-off date named in the notification, not on the exam day. Enter your date of birth and that cut-off date to get your exact age in years, months and days, check it against the post's minimum and maximum limits, and see the born-between dates that qualify.
+
+Frequently asked questions:
+Q: Which date should I enter as the cut-off date?
+A: Use the exact date the notification gives for age calculation, often phrased as age as on a named day. It may be 1 January or 1 August of the recruitment year, or another fixed date. Do not use today’s date or the exam date unless the notification says so.
+
+Q: What does the born-between window mean?
+A: It is the range of birth dates that satisfies the age limits on the cut-off date. If you were born on or after the earliest date and on or before the latest date in that window, your age is within limits. Many notifications state eligibility this way directly.
+
+Q: How much age relaxation do OBC, SC, ST and PwBD candidates get?
+A: There is no single figure that applies everywhere. Relaxation for OBC, SC, ST and PwBD candidates varies by exam, post and sometimes by the number of attempts allowed. Enter the relaxation years stated for your category in the official notification, and check whether it applies to the maximum age only.
+
+Q: I turn 32 a few days after the cut-off date. Am I eligible?
+A: Usually yes, if the maximum age is 32 and you have not yet completed 32 years on the cut-off date itself. Eligibility is judged on that one date, not on when the exam or interview happens. Still, confirm the exact wording in the official notification before applying.
+
+Q: Are the preset limits in this tool final?
+A: No. The presets show typical general-category limits from recent cycles to save you typing, but limits change and notifications sometimes revise them for a single year. Treat the result as a quick check, then verify the minimum, maximum and relaxation figures in the official notification for your post.
+
+## GPA to Percentage in India
+URL: https://neekdev7-ux.github.io/toolkaro/gpa-to-percentage-india/
+
+India has no single CGPA to percentage formula. CBSE multiplies CGPA by 9.5, Anna University and AKTU multiply by 10, and VTU and JNTUH use scheme variants such as (CGPA - 0.75) x 10. Use the formula issued by the board or university that awarded your CGPA, and this converter applies each one correctly.
+
+Frequently asked questions:
+Q: Is there one official GPA to percentage formula for all of India?
+A: No. There is no single national formula. CBSE, each university and some autonomous colleges publish their own conversion, and the results differ noticeably. Always use the formula issued by the board or university that awarded your CGPA, and mention that source if a form asks how you converted.
+
+Q: Why does CBSE multiply CGPA by 9.5?
+A: CBSE Circular 24/2010 set 9.5 as an indicative multiplier for Class 10, based on the average marks of candidates scoring that grade point in earlier years. It is an approximation for comparison purposes, which is why CBSE itself calls the resulting percentage indicative rather than exact.
+
+Q: Can I convert a 4.0-scale GPA with this tool?
+A: Not directly. A 4.0-scale GPA, common in the United States, is built from different grade points and cannot be turned into an Indian percentage by these 10-point formulas. If an institution needs a conversion, use the credential evaluation or conversion table that institution itself specifies.
+
+Q: How does the custom formula option work?
+A: Choose the custom preset and enter a multiplier and an offset. The tool then calculates percentage equals CGPA multiplied by your multiplier, plus your offset. For example, a multiplier of 10 and an offset of minus 5 reproduces the JNTUH style formula, since that equals (CGPA - 0.5) x 10.
+
+Q: Which formula should I use for a job application?
+A: Use the formula published by your own board or university for your scheme, because that is what an employer can verify against your marksheet or transcript. If the application form names a specific conversion, follow the form instead, and keep a note of which rule you applied.
+
+## CGPA to Percentage Calculator for VTU
+URL: https://neekdev7-ux.github.io/toolkaro/cgpa-to-percentage-calculator-vtu/
+
+VTU percentage depends on your scheme: the 2021 and 2022 schemes use percentage = CGPA x 10, while the 2015, 2017 and 2018 schemes use percentage = (CGPA - 0.75) x 10. Pick your scheme in the calculator, enter your CGPA, and it converts with the right formula and shows a ready table.
+
+Frequently asked questions:
+Q: Which formula should a 2022 scheme student use?
+A: Use CGPA multiplied by 10. Clause 22OB6.7 of the 2022 regulations states that this conversion may be used to arrive at the percentage. The final 2021 regulations say the same in clause 21OB13.2, so both recent schemes share the simpler formula rather than the older minus 0.75 version.
+
+Q: I am from the 2018 scheme. Is (CGPA - 0.75) x 10 correct for me?
+A: Yes. The 2015, 2017 and 2018 schemes use (CGPA - 0.75) multiplied by 10. For example, a CGPA of 8.2 becomes 74.5 percent under your scheme, not 82 percent. Confirm the scheme printed on your marksheet, especially if you had backlogs or joined through lateral entry.
+
+Q: Why do different websites give different VTU formulas?
+A: Because both formulas exist, but for different schemes, and many secondary sites copy one version without naming the scheme it belongs to. The regulation clauses for the final 2021 and 2022 schemes support CGPA x 10, while older scheme documents support (CGPA - 0.75) x 10. Always match the formula to your scheme.
+
+Q: How do I know which scheme I belong to?
+A: Look at your marksheet or grade card, which prints the scheme year, and compare it with the regulation under which you were admitted. If you joined through lateral entry or cleared backlogs under a later scheme, ask your college office which scheme your final CGPA was computed under before converting.
+
+Q: Does VTU print the percentage on the marksheet?
+A: VTU grade cards primarily report SGPA and CGPA, so students often need to convert for placement or higher-study forms. When you do, state the formula and scheme you used, and keep the relevant regulation clause reference ready in case the employer or university asks how the percentage was derived.
+
+## CGPA to Percentage Calculator for Anna University
+URL: https://neekdev7-ux.github.io/toolkaro/cgpa-to-percentage-calculator-anna-university/
+
+Anna University percentage = CGPA x 10, as stated in clause 15.5.3 of Regulations 2021. Nothing is subtracted before multiplying, so a CGPA of 8.36 is 83.6 percent and 6.75 is 67.5 percent. Enter your CGPA for the instant conversion, or use the ready table on this page.
+
+Frequently asked questions:
+Q: What is the Anna University CGPA to percentage formula?
+A: Percentage equals CGPA multiplied by 10, as stated in clause 15.5.3 of the Regulations 2021. Nothing is subtracted before multiplying. For example, a CGPA of 8.36 converts to 83.6 percent, and a CGPA of 6.75 converts to 67.5 percent, under this official university rule.
+
+Q: Does the same formula apply to R-2015, R-2018 and R-2019 students?
+A: Yes. Anna University’s Additional Controller of Examinations has issued a letter confirming that percentage equals CGPA multiplied by 10 for the R-2015, R-2018 and R-2019 regulations as well. So older batches use the same conversion as Regulations 2021 students, with no subtraction or different multiplier.
+
+Q: Is (CGPA - 0.5) x 10 ever correct for Anna University?
+A: No. That formula belongs to JNTUH under its R22 regulations, and applying it to an Anna University CGPA understates your percentage by five points. Anna University’s rule is simply CGPA multiplied by 10. If a website shows the minus 0.5 version for Anna University, it has copied the wrong university’s formula.
+
+Q: I study in an autonomous college. Should I use this formula?
+A: Not automatically. Autonomous colleges frame their own regulations, including how CGPA converts to percentage, even though they are affiliated to Anna University. Check your college’s regulation book or ask its examination section which conversion applies, and use that rule on placement and higher-study application forms.
+
+Q: How is CGPA calculated before converting to percentage?
+A: CGPA is the credit-weighted average of your grade points: multiply each course’s grade point by its credits, sum those values over all courses, and divide by the total credits. Higher-credit courses influence the result more. Once you have that CGPA, multiply by 10 to get the Anna University percentage.
+
+## Percentage Calculator for Exam Marks
+URL: https://neekdev7-ux.github.io/toolkaro/percentage-calculator-for-exam-marks/
+
+Exam percentage = total marks obtained divided by total maximum marks, multiplied by 100. For example, 413 out of 500 is 82.6 percent. Enter subject-wise marks to get your weighted percentage, and add a target percentage to see exactly how many more marks that target needs.
+
+Frequently asked questions:
+Q: How do I calculate percentage from marks out of 500?
+A: Divide your total obtained marks by 500 and multiply by 100. For example, 413 out of 500 gives 413 / 500 x 100 = 82.6%. The same method works for any total: obtained divided by maximum, multiplied by 100, gives the percentage.
+
+Q: Should I average subject percentages or use the total?
+A: Use the total whenever subjects have different maximum marks. Averaging percentages treats a 50-mark subject as equal to a 100-mark subject, which distorts the result. Adding obtained marks and maximum marks first, then dividing, weights each subject correctly by its size.
+
+Q: How many more marks do I need for 90 percent?
+A: Multiply 90% by your total maximum marks to get the marks required, then subtract what you have scored. Out of 500, 90% is 450 marks. If you have 413, you need 37 more marks across your subjects to reach that target.
+
+Q: What percentage is first division in India?
+A: In many Indian boards, 60% and above is commonly treated as first division, 50% and above as second, and 40% and above as third. This is a widespread convention, not a universal rule, so check your own board or university notification for the exact bands.
+
+Q: Can percentage be calculated if one subject is out of 50?
+A: Yes. Enter 50 as that subject's maximum and the other subjects' maxima as printed. The calculator adds all obtained marks and all maximum marks before dividing, so the 50-mark subject automatically carries half the weight of a 100-mark subject in the overall percentage.
+
+## Best of 5 Percentage Calculator for CBSE
+URL: https://neekdev7-ux.github.io/toolkaro/best-of-5-percentage-calculator-cbse/
+
+CBSE does not print one overall Class 10 percentage. Its 10 January 2025 skill-education circular says best five including two languages plus the best three remaining subjects, including a skill subject, can be considered. This calculator counts that official mode, plus English plus best 4, plain best 5, and all subjects.
+
+Frequently asked questions:
+Q: Does CBSE officially calculate a best-of-5 percentage?
+A: CBSE reports subject-wise marks rather than printing one overall percentage. Its 10 January 2025 skill-education circular says best five including two languages plus the best three remaining subjects, including a skill subject, can be considered for percentage. Schools and colleges then compute it.
+
+Q: Can I drop Hindi in CBSE best of five?
+A: Not under the official circular method, because both languages, subjects 1 and 2, are included. Some schools instead use English plus best four, which can drop the second language. That is a school or admission convention, so confirm which method your institution requires.
+
+Q: How does a skill subject help in Class 10?
+A: A skill subject such as IT is counted among subjects 3 to 6 when choosing the best three under the official method, so a high skill score can raise the percentage. It can also replace a failed Maths, Science or Social Science subject for passing.
+
+Q: What are the passing marks in CBSE Class 10?
+A: Passing generally requires 33 marks out of 100 in each subject, with theory and internal assessment counted together. Meeting the pass mark in individual subjects is separate from the best-of-five percentage, which is calculated afterwards from the subjects selected by the chosen method.
+
+Q: Why do different calculators give different percentages?
+A: They usually use different counting methods: official two-languages-plus-best-three, English plus best four, plain best five, or all subjects. With a low second-language score these methods can differ by several percentage points, so always state which method produced the percentage you are quoting.
+
+## Internal Marks Calculator
+URL: https://neekdev7-ux.github.io/toolkaro/internal-marks-calculator/
+
+Each internal component contributes marks scored divided by its maximum, multiplied by its weight: 18 out of 20 in a 10 percent component gives 9 marks toward 100. Add every component with its weight to see your internal contribution and the external exam marks needed to reach your target total.
+
+Frequently asked questions:
+Q: How are internal marks converted to their weight?
+A: Divide marks scored by the component maximum, then multiply by the component's weight. Scoring 18 out of 20 in a 10% component gives 9 marks toward the total of 100. Adding every component's converted contribution gives your overall internal marks.
+
+Q: What internal and external split is most common?
+A: Patterns of 25 internal plus 75 external, 30 plus 70, and 40 plus 60 are all common in Indian colleges. There is no single standard, and practicals may be weighted separately, so confirm the exact split in your syllabus or from your exam section.
+
+Q: How do I find external marks needed to pass?
+A: Subtract your internal contribution from the target total, divide by the external weight, and multiply by the external maximum marks. With 19 internal marks, a target of 40 and a 75-mark external at 75% weight, you need 21 marks in the external exam.
+
+Q: Are Mid-1 and Mid-2 marks averaged?
+A: In many colleges the two mid-term tests are averaged, while some count the better score or weight them unequally, before scaling to the internal component weight. The rule varies by institution, so enter the combined figure the way your college calculates it.
+
+Q: Can strong internal marks compensate for a weak external?
+A: Only partly. Internal marks raise your total, but many colleges also require a minimum score in the external paper itself. Check both conditions: the overall target total and any separate external pass requirement stated in your university regulations.
+
+## How Many Classes Can I Bunk Calculator
+URL: https://neekdev7-ux.github.io/toolkaro/how-many-classes-can-i-bunk-calculator/
+
+Classes you can miss at 75 percent attendance = floor(attended / 0.75 - total classes). Attending 45 of 55 classes gives floor(60 - 55) = 5 classes, leaving exactly 75 percent. Enter attended and total classes to see your buffer at 75 or 85 percent, or how many you must attend to recover.
+
+Frequently asked questions:
+Q: How many classes can I miss at 75 percent attendance?
+A: Use floor(attended / 0.75 - total classes). If you attended 45 of 55 classes, that is floor(60 - 55) = 5 classes. Missing those five leaves 45 out of 60, exactly 75%, so one more miss would take you below the minimum.
+
+Q: How many classes must I attend to reach 75 percent?
+A: If you are below target, required classes equal ceil((0.75 x total - attended) / 0.25), assuming you attend every class from now on. For 30 attended out of 50 held, that is ceil(7.5 / 0.25) = 30 classes in a row.
+
+Q: Is 75 percent attendance compulsory everywhere in India?
+A: No. A 75% minimum is common, but some universities require 85%, and others apply the rule separately to each subject rather than overall. VTU's 2022 scheme is reported with an 85% requirement in some contexts. Always check your own college or university regulations.
+
+Q: Does medical leave count toward attendance?
+A: It depends on your institution. Many colleges allow medical leave or condonation within limits, usually with a medical certificate submitted by a deadline, but the percentage credited and the maximum condonable shortage vary. Confirm the process with your department before relying on it.
+
+Q: Why track attendance subject by subject?
+A: Where the minimum applies per subject, one neglected paper can make you ineligible even when overall attendance looks safe. The subject ledger lets you record attended and total classes for each subject, so you can see which paper has the smallest buffer.
+
+## BGMI Stylish Name Generator
+URL: https://neekdev7-ux.github.io/toolkaro/bgmi-stylish-name-generator/
+
+BGMI names are widely reported to allow 14 characters, including symbols, spaces and any clan tag, though Krafton has not published an official limit. Type your name here to get stylish small-caps, bold and symbol-frame ideas counted against that 14-character limit, then tap to copy and confirm on the rename screen.
+
+Frequently asked questions:
+Q: How many characters can a BGMI name have?
+A: BGMI and PUBG Mobile names are widely reported to allow 14 characters, including symbols, spaces and any clan tag. One guide reports 16, and Krafton has not published an official limit, so design for 14 and confirm the count on the rename screen before you confirm.
+
+Q: Do I need a Rename Card to change my BGMI name?
+A: Yes, changing an existing nickname normally requires a Rename Card in your inventory. New accounts choose a name during setup, but later changes use the card. Check that your final name fits and displays correctly before confirming, because the card is consumed once the rename goes through.
+
+Q: Why did the game reject or change my stylish name?
+A: Some Unicode letters and symbols are stripped or blocked by the game filter, even when they display correctly in your browser or chat apps. If a name is rejected or looks broken, remove the frame symbols first, then try small caps or plain letters, which are usually accepted more reliably.
+
+Q: What is the invisible space in BGMI names?
+A: The invisible space is the Unicode character U+3164, which looks blank but still counts as one character in your name. Players use it to separate a clan tag or create a clean gap. Because it is invisible, count it carefully so your total stays within the limit.
+
+Q: Can I add my clan tag to a generated name?
+A: Yes. Type the tag together with your name, or add it after copying a generated style. Remember that the tag, any space or brackets, frame symbols and the name itself all count towards the reported 14-character limit, so shorter base names work best with longer clan tags.
+
+## Stylish Name Generator for Free Fire
+URL: https://neekdev7-ux.github.io/toolkaro/stylish-name-generator-free-fire/
+
+Free Fire nicknames are widely reported to allow 3 to 12 characters, including symbols, spaces and frame characters. Enter your name to generate stylish small-caps and framed ideas that fit 12 characters with the fit filter on, tap to copy your favourite, and confirm the count on the in-game rename screen.
+
+Frequently asked questions:
+Q: How many characters can a Free Fire nickname have?
+A: Free Fire nicknames are widely reported to allow between 3 and 12 characters, including symbols, spaces and frame characters. Garena's guild screen shows a 3-12 range, which matches the reported nickname limit. Always confirm the count on the in-game rename screen before you pay to change.
+
+Q: How much does it cost to rename in Free Fire?
+A: Renaming usually costs diamonds or a Name Change Card from your inventory. The diamond price is reported as 390 diamonds, but Garena may change it during events or updates. Check the exact cost shown on the rename screen, and preview your new name carefully before confirming the change.
+
+Q: Why do frame symbols use up my character limit?
+A: Frame characters such as ꧁ and ꧂ are real Unicode characters, so each one counts towards the twelve-character limit even though it is only decoration. A pair of frame symbols costs two characters in total. Shorter base names leave more room for frames, tags and extra symbols.
+
+Q: Why was my stylish Free Fire name rejected?
+A: A name can be rejected if it is longer than twelve characters, shorter than three, already taken, or contains symbols the game filter blocks. Try removing the frame first, then switch to small caps or plain letters. Checking the length here before renaming saves diamonds and repeated attempts.
+
+Q: Can I use spaces in a Free Fire name?
+A: Regular spaces may not be accepted, so many players use the invisible space character U+3164, which looks blank in the nickname. It still counts as one of your twelve characters. Use it to separate a guild tag from your name while keeping the total length within the limit.
+
+## UPI Payment Link Generator with Amount
+URL: https://neekdev7-ux.github.io/toolkaro/upi-payment-link-generator/
+
+A UPI payment link opens the customer's own UPI app with your UPI ID, name, amount and note prefilled; the payer can usually still edit the amount, so always confirm receipt in your account. Enter your details to create a free link and printable QR for WhatsApp, Instagram or your shop counter.
+
+Frequently asked questions:
+Q: Does the amount stay fixed when a customer opens the link?
+A: The amount is fixed in the link and appears prefilled in the customer's UPI app, but the payer can usually edit it before approving. Treat the link as a convenient payment request, not a guarantee of payment, and always confirm the received amount in your own account or app.
+
+Q: Which UPI apps can open this payment link?
+A: The link uses the standard UPI format, so it works with Google Pay, PhonePe, Paytm, BHIM and most bank UPI apps on Android and iPhone. On a computer without a UPI app, the link may not open, which is why the QR code is included for scanning with a phone.
+
+Q: Is it safe to share my UPI payment link publicly?
+A: Sharing a payment link or QR code only lets people send money to your UPI ID; it does not give them access to your account. The danger is the opposite direction: never scan a stranger's QR code or enter your PIN to supposedly receive money, because that sends money away.
+
+Q: Does this tool store my UPI ID or payment details?
+A: No. The link and QR code are generated entirely in your browser, and this tool never sees, sends or collects your UPI ID, name, amount or note. Nothing is uploaded to a server, so you can create links for your shop without creating an account or sharing details.
+
+Q: Why should I test the link with 1 rupee first?
+A: A 1 rupee test confirms that the UPI ID is typed correctly, your name displays as expected and the money lands in the right account. Catching a typing mistake this way is far cheaper than printing posters or sending links to customers with a wrong ID attached.
+
+## QR Code Generator for WhatsApp Link
+URL: https://neekdev7-ux.github.io/toolkaro/qr-code-generator-for-whatsapp-link/
+
+A WhatsApp wa.me link or QR code opens a chat with your number directly, so customers message you without saving your number first. Enter your number and an optional prefilled message to get a free tappable link and downloadable QR for your shop counter, Instagram bio, packaging or visiting card.
+
+Frequently asked questions:
+Q: Does the customer need to save my number first?
+A: No. WhatsApp click-to-chat opens a conversation directly from the link or QR code, so customers can message you without saving your number in their contacts. This is why the code works well on shop counters, packaging and visiting cards where people will not stop to add a contact.
+
+Q: Is the prefilled message sent automatically?
+A: No, the message is only prefilled in the customer's typing box when the chat opens. The customer can read it, edit it or delete it, and nothing is sent until they press the send button themselves. This keeps the first message fully under the customer's control at all times.
+
+Q: What format should my WhatsApp number be in?
+A: Use your country code followed by your mobile number, digits only, with no plus sign, spaces, dashes or leading zero. For India that means 91 followed by the ten-digit number. The generator joins the country code and number for you and removes common formatting mistakes before building the link.
+
+Q: Does a WhatsApp QR code expire?
+A: The QR code itself does not expire, because it simply contains your wa.me link. It keeps working as long as the phone number stays active on WhatsApp. If you change your number, generate a new QR code and replace printed copies, since old codes still point to the previous number.
+
+Q: Can I use different messages for different places?
+A: Yes, and it is a smart way to track enquiries. Create one link with a counter message for your shop, another mentioning Instagram for your bio, and a third for visiting cards. When a customer sends the prefilled text, you immediately know which place they found you from.
+
+## Cent to Square Feet Converter for Kerala
+URL: https://neekdev7-ux.github.io/toolkaro/cent-to-square-feet-converter-kerala/
+
+One cent = 435.6 square feet, because a cent is one hundredth of an acre of 43,560 square feet; it is also about 40.47 square metres. Multiply cents by 435.6 for square feet, or enter a plot's length and width here to convert between cent, are, acre and square feet.
+
+Frequently asked questions:
+Q: How many square feet are in 1 cent in Kerala?
+A: One cent equals 435.6 square feet everywhere, including Kerala, because it is defined as one hundredth of an acre of 43,560 square feet. It is also about 40.47 square metres. Multiply any cent value by 435.6 to get square feet.
+
+Q: Is cent the same as decimal or dismil?
+A: Yes. Cent, decimal and dismil all describe the same area of 435.6 square feet, or one hundredth of an acre. Cent is the common word in Kerala, Tamil Nadu and Andhra Pradesh, while decimal and dismil are used more in east India.
+
+Q: How do I convert a plot's length and width into cents?
+A: Multiply the length in feet by the width in feet to get the area in square feet, then divide by 435.6. For example, a 60 by 40 feet plot is 2,400 square feet, which works out to about 5.51 cent.
+
+Q: How many cents make one acre and one are?
+A: One acre contains exactly 100 cents, since each cent is a hundredth of an acre. One are is 100 square metres, which is about 2.47 cents. So 10 cents is a tenth of an acre, and 50 cents is half an acre.
+
+Q: Should I rely on this conversion for buying land?
+A: Use it for understanding sizes and comparing listings, but not as the final word in a purchase. Confirm the extent in the sale deed and revenue records, and get the plot surveyed, because boundaries, road access and recorded area decide what you actually own.
+
+## Marla to Square Feet Converter
+URL: https://neekdev7-ux.github.io/toolkaro/marla-to-square-feet-converter/
+
+One revenue marla in Punjab and Haryana = 272.25 square feet, equal to 30.25 square yards or gaj, while some colonies use a 225 square feet marla. Check which value your sale deed follows, then convert marla, kanal, gaj, square metres and acre instantly with the table on this page.
+
+Frequently asked questions:
+Q: How many square feet are in one marla?
+A: In Punjab and Haryana revenue records, one marla is 272.25 square feet, equal to 30.25 square yards or gaj. Some colonies and usage in Pakistan instead use a 225 square feet marla, so always check which value your sale deed follows.
+
+Q: How many marla make one kanal and one acre?
+A: Twenty marla make one kanal, which is 5,445 square feet using the revenue marla. Eight kanal make one acre, so one acre contains 160 marla. A 10 marla plot is therefore half a kanal and one sixteenth of an acre.
+
+Q: What is a gaj in relation to marla?
+A: A gaj is one square yard, equal to nine square feet. One revenue marla of 272.25 square feet contains 30.25 gaj. Many plot listings in north India quote gaj, so converting through marla helps you compare a gaj listing with a kanal listing.
+
+Q: Which marla should I select in this converter?
+A: Choose the revenue marla of 272.25 square feet for Punjab and Haryana records and most registries. Choose the society marla of 225 square feet only when your colony, builder or deed clearly uses that smaller size, as in some colonies and Pakistan usage.
+
+Q: How do I verify a marla plot before buying?
+A: Match the marla figure against the dimensions in feet in the sale deed, check the revenue record, and have the plot measured on site. If the deed gives square feet directly, trust that figure and confirm which marla size the seller used.
+
+## Guntha to Square Feet Converter for Maharashtra
+URL: https://neekdev7-ux.github.io/toolkaro/guntha-to-square-feet-converter-maharashtra/
+
+One guntha = 1,089 square feet, a 33 by 33 feet square, equal to 121 square yards, about 101.17 square metres, and one fortieth of an acre. Convert guntha to square feet, are, hectare and acre here, with a helper for reading the hectare.are area on a 7/12 extract.
+
+Frequently asked questions:
+Q: How many square feet are in one guntha?
+A: One guntha equals 1,089 square feet, because it is a 33 by 33 feet square. It is also 121 square yards, about 101.17 square metres, and one fortieth of an acre, so forty guntha make one full acre of land.
+
+Q: Where is the guntha unit commonly used?
+A: Guntha is widely used for farmland and plots in Maharashtra, and also in parts of Karnataka, Gujarat and Telangana. Sellers there often quote rates per guntha even though official records use hectare and are, which is why converting between them matters.
+
+Q: What does 1.04.50 mean on a 7/12 extract?
+A: It is written in hectare.are.sq m format: 1 hectare, 4 are and 50 square metres. Since one hectare is 10,000 square metres and one are is 100, the total is 10,450 square metres. Enter it in the record field to see guntha and square feet.
+
+Q: How many guntha make an acre and a hectare?
+A: Forty guntha make one acre, since each guntha is one fortieth of an acre. A hectare is 10,000 square metres, which works out to about 98.84 guntha. So a hectare is a little under two and a half acres in area.
+
+Q: Should I trust a guntha figure when buying land?
+A: Treat it as a starting point for discussion, then verify. Check the 7/12 extract and sale deed for the recorded hectare.are area, confirm boundaries with the tehsil or talathi office, and get the land measured before paying, especially for irregularly shaped parcels.
+
+## Number to Words Converter for Rupees
+URL: https://neekdev7-ux.github.io/toolkaro/number-to-words-converter-rupees/
+
+One lakh = 1,00,000 and one crore = 1,00,00,000 in the Indian system, which groups the first comma after three digits and then every two digits. Enter any amount to get rupees and paise in words in Indian lakh-crore or international style, in cheque-ready Rupees Only format.
+
+Frequently asked questions:
+Q: How do I write one lakh and one crore in figures?
+A: One lakh is 1,00,000, which is one hundred thousand, and one crore is 1,00,00,000, which is ten million. Indian grouping puts the first comma after three digits and then every two digits, unlike the international groups of three digits throughout.
+
+Q: Why do cheques end the amount with the word Only?
+A: Writing Only after the amount in words, as in Rupees Five Thousand Only, closes the line so nobody can add extra words and raise the amount later. It is standard cheque practice in India, and this converter adds it to the result for you.
+
+Q: How are paise written in words?
+A: The decimal part is written separately after the rupees, for example Fifty Paise for .50, joined with the word and. Amounts are rounded to two decimal places because paise is the smallest unit, so enter the exact figure you intend to pay.
+
+Q: What happens if words and figures differ on a cheque?
+A: The cheque may be returned, and in common banking practice the amount in words is generally treated as the intended amount when the two disagree. That is why checking the spelling against the figures before signing matters more than neat handwriting alone.
+
+Q: Should I use the Indian or international system?
+A: Use the Indian lakh and crore system for cheques, agreements and documents within India, since that is what banks and offices expect. Choose the international million and billion style only when the document is meant for readers outside India who use that grouping.
+
+## Cooking Measurement Converter: Cups to Grams
+URL: https://neekdev7-ux.github.io/toolkaro/cooking-measurement-converter-cups-to-grams/
+
+There is no single cups to grams conversion, because a cup measures volume and grams measure weight: a cup of flour is about 120 grams, sugar about 200 grams and honey about 340 grams. Pick your ingredient first, then type in either box to convert cups to grams or grams to cups.
+
+Frequently asked questions:
+Q: Why is there no single cups to grams conversion?
+A: Because a cup measures volume while grams measure weight, and each ingredient packs differently. A cup of flour is about 120 grams, sugar about 200 grams and honey about 340 grams, so you must choose the ingredient before converting between the two.
+
+Q: Which cup size do these values use?
+A: The values assume a cup of about 240 ml, close to the US cup of 236.6 ml used in most online recipes. A metric cup is 250 ml, so ingredients measured in metric cups weigh a little more than the figures shown here.
+
+Q: How many tablespoons and teaspoons are in one cup?
+A: One cup contains 16 tablespoons, and each tablespoon contains 3 teaspoons, making 48 teaspoons in a cup. That makes half a cup equal to 8 tablespoons, which is useful when you need a small fraction of an ingredient without a scale.
+
+Q: Why did my flour weigh more than the chart says?
+A: Scooping the cup into the flour bag compresses it, adding up to roughly 20 percent extra weight compared with spooning flour in and levelling it off. Chart values assume the spoon-and-level method, so your technique changes the result more than the conversion does.
+
+Q: Are the besan and rava values exact?
+A: They are approximate common chart values: about 92 grams per cup for besan and 167 grams for rava or sooji. Grind size and packing shift the real weight, so treat them as good estimates and use a scale for recipes needing precision.
+
+## Date Duration Calculator
+URL: https://neekdev7-ux.github.io/toolkaro/date-duration-calculator/
+
+The duration between two dates can be read as total days for deadlines, or as a calendar breakdown of years, months and remaining days for ages and tenures. Pick a start and end date to get both, plus weeks and business days, with leap years handled and an option to include the end date.
+
+Frequently asked questions:
+Q: What is the difference between total days and the calendar breakdown?
+A: Total days is the plain number of days between the two dates, useful for deadlines and day-based rules. The calendar breakdown restates the same gap as years, months and remaining days, which reads naturally for ages, tenures and long projects spanning several months.
+
+Q: When should I include the end date in the count?
+A: Include it when both the first and last day should be counted, such as leave days, a course running from Monday to Friday, or counting dates in a stay. Leave it off for the standard difference, like nights between check-in and check-out dates.
+
+Q: How are leap years handled in the calculation?
+A: February is counted as 29 days in leap years and 28 days otherwise, so spans crossing 29 February include that extra day automatically. Years divisible by four are leap years, with century years needing divisibility by four hundred, as 2000 was but 1900 was not.
+
+Q: Do business days exclude public holidays?
+A: No, business days here exclude only Saturdays and Sundays. Public holidays vary by state, country and employer, so no single list fits everyone. For an office deadline, take the business day result and subtract any holidays that fall inside your date range.
+
+Q: Can I calculate a duration where the end date is earlier?
+A: Yes, the calculator still works if the end date falls before the start date, showing the gap in the reverse direction. This is handy for checking how long ago something happened, though for deadlines it usually signals the two dates were entered swapped.
+
