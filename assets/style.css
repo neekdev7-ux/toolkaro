@@ -318,3 +318,23 @@ textarea.input{min-height:84px;resize:vertical}
 
 .preview p{color:var(--muted)}
 .preview .preview-q strong{color:var(--bw-1000)}
+
+/* ===== Audit fix 2026-12-20: UPI mobile overflow + tap targets ===== */
+/* Long unbreakable strings (e.g. upi://pay?pa=... URLs) must wrap instead
+   of expanding the page; tables scroll inside their wrapper. */
+.content p,.content li{overflow-wrap:break-word}
+.content code,.formula{overflow-wrap:anywhere}
+.table-scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.content th,.content td,table.mini th,table.mini td,.free-plan th,.free-plan td{overflow-wrap:anywhere}
+@media(max-width:640px){.content th,.content td,table.mini th,table.mini td{padding:10px 9px}}
+/* Tap targets >=48px: logo, nav, breadcrumb, footer links */
+.logo{min-height:48px}
+.site-nav a{display:inline-flex;align-items:center;min-height:48px}
+.breadcrumb{padding-top:8px}
+.breadcrumb a{display:inline-flex;align-items:center;min-height:48px;padding:0 4px}
+.site-footer li{margin:0}
+.site-footer li a{display:inline-flex;align-items:center;min-height:48px;padding:6px 0}
+.field:has(>input[type="checkbox"]){display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer}
+input[type="checkbox"]{width:24px;height:24px;flex:none;accent-color:var(--bw-1000)}
+.content table{min-width:520px}
+.content th{overflow-wrap:break-word}

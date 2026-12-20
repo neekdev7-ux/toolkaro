@@ -26,7 +26,7 @@ CONFIG = {
     "adsense_id": "",
     "ga4_id": "",
     # Cache-bust query for CSS/JS/favicon; bump on every design change.
-    "asset_version": "saas1",
+    "asset_version": "fix1",
     "facebook_url": "https://facebook.com/61593654343927",
     # Google Search Console HTML-tag verification token (Neil's property, added 2026-12-20).
     "gsc_verification": "OGFYv67lOMqq_28FdyAUey5IpFpQnQCVHwxlWlci7xY",
