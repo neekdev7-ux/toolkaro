@@ -19,8 +19,8 @@ CONFIG = {
     "domain": "https://neekdev7-ux.github.io/toolkaro",
     # Path prefix for GitHub Pages project site; set to "" when moving to a custom domain root.
     "base_path": "/toolkaro",
-    # TODO(Neil): replace with a real mailbox you control.
-    "contact_email": "contact@example.com",
+    # Neil's real contact mailbox (set 2026-12-20).
+    "contact_email": "borahkalyan909@gmail.com",
     "updated": "2026-12-20",
     "updated_human": "20 December 2026",
     # TODO(Neil): paste AdSense publisher id / GA4 id here after approval, e.g. "ca-pub-XXXX".
