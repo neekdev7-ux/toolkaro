@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """ToolKaro static site generator. Run: python3 build.py
 Outputs plain HTML in this folder (index.html, <slug>/index.html, ...).
+Readable CSS/JS sources live in src/; the build minifies them into assets/.
 Swap brand/domain/contact in CONFIG below, re-run, deploy the folder as-is."""
 import html
 import importlib
@@ -26,7 +27,7 @@ CONFIG = {
     "adsense_id": "",
     "ga4_id": "",
     # Cache-bust query for CSS/JS/favicon; bump on every design change.
-    "asset_version": "fix1",
+    "asset_version": "fix2",
     "facebook_url": "https://facebook.com/61593654343927",
     # Google Search Console HTML-tag verification token (Neil's property, added 2026-12-20).
     "gsc_verification": "OGFYv67lOMqq_28FdyAUey5IpFpQnQCVHwxlWlci7xY",
@@ -156,6 +157,12 @@ def head(title, meta, path, jsonld=None, noindex=False):
               f'gtag("js",new Date());gtag("config","{CONFIG["ga4_id"]}");</script>')
     robots = "noindex, follow" if noindex else "index, follow, max-image-preview:large, max-snippet:-1"
     canonical = "" if noindex else f'<link rel="canonical" href="{esc(url)}">'
+    # Noindex pages (404) get no canonical/hreflang: their URL does not exist,
+    # so pointing alternates at it is wrong. og:url falls back to the homepage.
+    hreflang = "" if noindex else (
+        f'<link rel="alternate" hreflang="en-IN" href="{esc(url)}">\n'
+        f'<link rel="alternate" hreflang="x-default" href="{esc(url)}">')
+    og_url = domain + "/" if noindex else url
     return f"""<!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -166,15 +173,14 @@ def head(title, meta, path, jsonld=None, noindex=False):
 <meta name="description" content="{esc(meta)}">
 <meta name="robots" content="{robots}">
 {canonical}
-<link rel="alternate" hreflang="en-IN" href="{esc(url)}">
-<link rel="alternate" hreflang="x-default" href="{esc(url)}">
+{hreflang}
 <meta name="google-site-verification" content="{CONFIG['gsc_verification']}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
 <meta property="og:site_name" content="{esc(CONFIG['brand'])}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(meta)}">
-<meta property="og:url" content="{esc(url)}">
+<meta property="og:url" content="{esc(og_url)}">
 <meta property="og:image" content="{domain}/assets/og.svg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -419,7 +425,8 @@ plot listing, or the shop tools if you take UPI and WhatsApp orders.</p></sectio
 
 
 def static_page(slug, title, meta, h1, body_html, pages, noindex=False):
-    jsonld = [{"@context": "https://schema.org", "@type": "BreadcrumbList",
+    # Breadcrumb schema points at the page URL, so skip it on the noindex 404.
+    jsonld = [] if noindex else [{"@context": "https://schema.org", "@type": "BreadcrumbList",
                "itemListElement": [
                    {"@type": "ListItem", "position": 1, "name": "Home", "item": CONFIG["domain"] + "/"},
                    {"@type": "ListItem", "position": 2, "name": h1,
@@ -440,13 +447,67 @@ def static_pages(pages):
     about = f"""<section><p>{CONFIG['brand']} is a small collection of free tools built for the
 jobs Indian students, shopkeepers and families actually search for: converting CGPA for a form,
 checking an attendance buffer, reading a plot size in cent or marla, printing a UPI QR for the
-counter, or picking a game name that fits.</p>
-<p>Three rules guide every page. First, the tool comes before the explanation. Second, the formula
-is shown with its source and the date it was checked — if a rule comes from a university regulation
-or a board circular, the page names it. Third, everything runs in your browser: the numbers, names
-and UPI IDs you type are never sent to a server.</p>
-<p>Found a wrong formula or a tool you wish existed? Write to
-<a href="mailto:{email}">{email}</a> and it will be checked against the official source.</p></section>"""
+counter, or picking a game name that fits. It is made in India, it is free to use, and every tool
+works on an ordinary phone browser — no app to install and no account to create.</p></section>
+<section><h2>Why {CONFIG['brand']} exists</h2>
+<p>Most calculator sites bury a one-line formula under pop-ups, sign-up walls and ten paragraphs
+of filler before you reach the answer. Students filling an admission or job form, or a shopkeeper
+who needs a payment QR before the next customer, do not have time for that. {CONFIG['brand']} does
+the opposite: the tool is the first thing on the page, the result appears as you type, and the
+formula, a worked example and the source sit right below it so you can check the answer instead
+of trusting it blindly.</p>
+<p>The site may show advertising to cover its costs. That is the whole business model — there is
+no paid tier hiding the real answer, and no tool asks for your phone number, email or payment
+details.</p></section>
+<section><h2>Who it is for</h2>
+<ul>
+<li><strong>Students</strong> converting CGPA and GPA to percentage for university and job forms,
+working out CBSE best-of-five, internal marks, attendance buffers and age on an exam cut-off
+date.</li>
+<li><strong>Shops, freelancers and home sellers</strong> who take UPI payments or WhatsApp orders
+and need a payment link, a chat link or a printable QR code with the amount already filled in.</li>
+<li><strong>Families and plot buyers</strong> reading land listings in cent, marla, kanal or
+guntha and converting them to square feet before comparing prices.</li>
+<li><strong>Gamers</strong> who want a stylish BGMI or Free Fire name that actually fits the
+in-game character limit, instead of finding out on the rename screen.</li>
+<li><strong>Anyone</strong> who needs an amount in words for a cheque, cups converted to grams
+for a recipe, or the exact duration between two dates.</li>
+</ul></section>
+<section><h2>How formulas are checked</h2>
+<p>Where an official rule exists, the page follows it and names it: a university regulation or
+circular for CGPA conversion, the board rule for best-of-five, the exam notification pattern for
+age limits. Each tool page shows the formula it uses, a worked example you can verify by hand,
+and the date the page was last checked.</p>
+<p>Rules are not always single or settled, and the pages say so rather than pretending otherwise.
+Some universities have changed their conversion formula between admission schemes, so those pages
+show both versions and tell you to check your marksheet scheme. Land units vary by state and
+sometimes by society, so the variants are shown side by side. Game name limits are not published
+by the game makers, so those pages label the limit as reported and ask you to confirm on the
+rename screen. Cooking conversions are chart values and are labelled approximate, because a cup
+of atta does not weigh the same in every kitchen.</p></section>
+<section><h2>Corrections and updates</h2>
+<p>Exam age limits change with new notifications, universities revise regulations, and boards
+update circulars. When a rule changes — or a reader spots a mistake — the page is corrected and
+its &ldquo;last updated&rdquo; date changes with it. Corrections backed by an official source
+(a regulation, circular or notification link) are fixed first, because they can be verified
+immediately. If you find a wrong formula, the <a href="{u('/contact/')}">contact page</a> explains
+exactly what to send so it can be checked quickly.</p></section>
+<section><h2>Privacy by design</h2>
+<p>Every calculation runs in your browser, on your device. The marks, dates of birth, UPI IDs,
+phone numbers and names you type are never sent to a server and never stored by this site. The
+share bar under each result only opens WhatsApp, Facebook, X or Telegram when you tap it, and it
+shares only the result text you can see. The <a href="{u('/privacy/')}">privacy policy</a> covers
+cookies and advertising in plain language.</p></section>
+<section><h2>What {CONFIG['brand']} is not</h2>
+<p>{CONFIG['brand']} is a calculator, not an authority. It is not affiliated with any university,
+board, exam body, bank, or with BGMI, Free Fire, WhatsApp or any UPI app — those names belong to
+their owners. A result here is guidance for filling a form or comparing a plot, not an official
+document: always confirm eligibility with the official notification, conversion rules with your
+institution, land area with the sale deed and records, and payment details with your bank before
+acting on a result.</p>
+<p>Questions, corrections or a tool you wish existed? Write to
+<a class="email-link" href="mailto:{email}">{email}</a> — what to include is listed on the
+<a href="{u('/contact/')}">contact page</a>.</p></section>"""
     privacy = f"""<section><h2>What this site collects</h2>
 <p>The tools on this site run entirely in your browser. Values you type — marks, dates of birth,
 UPI IDs, phone numbers, names — are processed on your device and are not transmitted to or stored
@@ -460,7 +521,7 @@ aggregate, anonymised usage statistics such as pages visited and device type.</p
 <p>Payment and chat links you generate open in your own UPI or WhatsApp app. Those apps handle your
 data under their own privacy policies.</p>
 <h2>Contact</h2>
-<p>Questions about this policy: <a href="mailto:{email}">{email}</a>.</p></section>"""
+<p>Questions about this policy: <a class="email-link" href="mailto:{email}">{email}</a>.</p></section>"""
     terms = """<section><h2>Using the tools</h2>
 <p>These tools are free for personal and business use. Results are calculations based on the
 formulas and sources named on each page; they are guidance, not official documents.</p>
@@ -474,10 +535,45 @@ decisions taken solely on a calculator result.</p>
 You never need to enter a UPI PIN to receive money. Game-name generators are fan tools — BGMI,
 Free Fire and WhatsApp belong to their respective owners, who set their own name rules.</p></section>"""
     contact = f"""<section><p>Spotted a wrong formula, a broken tool, or want a new calculator?
-Email <a href="mailto:{email}">{email}</a> with the page name and, for formula corrections, a link
-to the official source — corrections backed by a regulation or circular get fixed first.</p>
-<p>Please do not send your UPI PIN, OTP, passwords or identity documents. Nobody from this site
-will ever ask for them.</p></section>"""
+Email <a class="email-link" href="mailto:{email}">{email}</a>. The notes below explain what to
+include for each kind of message, so your mail can be checked and acted on quickly.</p></section>
+<section><h2>Report a wrong formula or result</h2>
+<p>Formula corrections are the most valuable mail this site receives, and the ones backed by an
+official source get fixed first. Please include:</p>
+<ul>
+<li>The page address (URL) of the tool.</li>
+<li>The values you entered and the result the tool gave you.</li>
+<li>The result you expected, and how you calculated it.</li>
+<li>A link to the official source — university regulation, board circular or exam notification —
+if the rule itself is in question.</li>
+</ul>
+<p>For example: &ldquo;CGPA page, entered 8.2, got 82%, expected 74.5% under the old scheme,
+regulation link attached.&rdquo; With that, the page can be verified and corrected in one pass,
+and its &ldquo;last updated&rdquo; date will change when the fix goes live.</p></section>
+<section><h2>Request a new tool</h2>
+<p>Tell us the job, not just the tool name: what you are trying to work out, who needs it
+(students, shops, plot buyers), the values you would type in, and the answer you want back.
+Requests that many people search for — another university conversion, another state land unit,
+another board rule — are built first.</p></section>
+<section><h2>A tool is broken or a page will not load</h2>
+<p>Send the page address, your phone or computer model, the browser you used, and what happened
+when you tapped or typed. A screenshot helps if you can attach one. Before writing, one quick
+check: refresh the page once — tools are updated in place, and an old cached copy is the most
+common cause of a button that suddenly stops responding.</p></section>
+<section><h2>Privacy questions</h2>
+<p>Every tool on this site runs in your browser; the values you type are not uploaded or stored,
+so there is no account or saved data to delete. Cookies and advertising are explained in the
+<a href="{u('/privacy/')}">privacy policy</a>. If anything there is unclear, ask by email and it
+will be answered in plain language.</p></section>
+<section><h2>What to expect back</h2>
+<p>{CONFIG['brand']} is a small site, so mail is read in order and formula corrections with an
+official source jump the queue. There is no support desk and no guaranteed reply time — but every
+correction that checks out is fixed on the page itself, which is where it helps the next reader
+too. For things this site cannot decide — a payment stuck in your UPI app, admission eligibility,
+a marksheet dispute — your bank, university or the exam body is the right contact; no calculator
+site can resolve those.</p>
+<p>One safety rule: never send your UPI PIN, OTP, passwords or identity documents by email.
+Nobody from this site will ever ask for them, and you never need a PIN to receive money.</p></section>"""
     return {
         "about": static_page("about", "About ToolKaro — Free Tools, Honest Formulas",
                              "Why ToolKaro exists: free browser tools with shown formulas, named sources and update dates. No sign-up, nothing uploaded.",
@@ -519,6 +615,150 @@ OG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
 </svg>"""
 
 
+# ---------- asset minification (src/ -> assets/) ----------
+# Small dependency-free minifiers. CSS: strip comments, collapse whitespace
+# (string-aware; space before ':' kept so descendant pseudo-selectors like
+# ".hero :focus-visible" survive). JS: tokeniser that drops comments and
+# unneeded whitespace, preserving newlines where ASI could bite.
+
+def _css_segments(css):
+    """Yield (is_string, text) segments; comments outside strings dropped."""
+    i, n, buf = 0, len(css), []
+    while i < n:
+        c = css[i]
+        if c in "\"'":
+            if buf:
+                yield False, "".join(buf); buf = []
+            j = i + 1
+            while j < n and css[j] != c:
+                j += 2 if css[j] == "\\" else 1
+            yield True, css[i:j + 1]
+            i = j + 1
+        elif c == "/" and css[i + 1:i + 2] == "*":
+            j = css.find("*/", i + 2)
+            i = n if j < 0 else j + 2
+            buf.append(" ")
+        else:
+            buf.append(c); i += 1
+    if buf:
+        yield False, "".join(buf)
+
+
+def minify_css(css):
+    out = []
+    for is_str, seg in _css_segments(css):
+        if is_str:
+            out.append(seg)
+            continue
+        seg = re.sub(r"\s+", " ", seg)
+        seg = re.sub(r"\s*([{};,>~+])\s*", r"\1", seg)
+        seg = re.sub(r":\s+", ":", seg)          # keep space BEFORE ':' (selectors)
+        seg = re.sub(r"\(\s+", "(", seg)
+        seg = re.sub(r"\s+\)", ")", seg)
+        seg = re.sub(r"\s+!important", "!important", seg)
+        seg = seg.replace(";}", "}")
+        out.append(seg)
+    return "".join(out).strip() + "\n"
+
+
+_JS_WORD = re.compile(r"[A-Za-z_$][A-Za-z0-9_$]*")
+_JS_NUM = re.compile(r"(?:0[xX][0-9a-fA-F]+|(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)")
+_JS_PUNCT = sorted(
+    [">>>=", "===", "!==", "**=", "<<=", ">>=", "...", ">>>", "<<", ">>", "**",
+     "=>", "++", "--", "&&", "||", "??", "?.", "<=", ">=", "==", "!=", "+=",
+     "-=", "*=", "/=", "%=", "&=", "|=", "^="], key=len, reverse=True)
+_JS_REGEX_AFTER_WORD = {"return", "typeof", "instanceof", "in", "of", "new",
+                        "delete", "void", "case", "do", "else", "yield", "await"}
+
+
+def _js_tokens(src):
+    """Yield (kind, text, newline_before); kind: word/num/str/regex/punct."""
+    i, n, prev, nl = 0, len(src), None, False
+    while i < n:
+        c = src[i]
+        if c in " \t\r\f\v":
+            i += 1; continue
+        if c == "\n":
+            nl = True; i += 1; continue
+        if c == "/" and src[i + 1:i + 2] == "/":
+            j = src.find("\n", i)
+            i = n if j < 0 else j
+            continue
+        if c == "/" and src[i + 1:i + 2] == "*":
+            j = src.find("*/", i + 2)
+            j = n if j < 0 else j + 2
+            nl = nl or "\n" in src[i:j]
+            i = j; continue
+        if c in "\"'`":
+            j = i + 1
+            while j < n and src[j] != c:
+                j += 2 if src[j] == "\\" else 1
+            tok, kind = src[i:j + 1], "str"; i = j + 1
+        elif c == "/" and (prev is None or prev[1] in _JS_REGEX_AFTER_WORD
+                           or (prev[0] == "punct" and prev[1] not in (")", "]", "}", "++", "--"))):
+            j, in_class = i + 1, False
+            while j < n:
+                if src[j] == "\\":
+                    j += 2; continue
+                if src[j] == "[":
+                    in_class = True
+                elif src[j] == "]":
+                    in_class = False
+                elif src[j] == "/" and not in_class:
+                    break
+                j += 1
+            j += 1
+            while j < n and src[j].isalpha():
+                j += 1
+            tok, kind = src[i:j], "regex"; i = j
+        elif c.isalpha() or c in "_$":
+            m = _JS_WORD.match(src, i)
+            tok, kind = m.group(0), "word"; i = m.end()
+        elif c.isdigit() or (c == "." and src[i + 1:i + 2].isdigit()):
+            m = _JS_NUM.match(src, i)
+            tok, kind = m.group(0), "num"; i = m.end()
+        else:
+            tok = next((p for p in _JS_PUNCT if src.startswith(p, i)), c)
+            kind = "punct"; i += len(tok)
+        yield kind, tok, nl
+        prev, nl = (kind, tok), False
+
+
+def minify_js(src):
+    out, prev = [], None
+    for kind, tok, nl in _js_tokens(src):
+        if prev is not None:
+            pk, pt = prev
+            if nl and pt in ("return", "throw", "break", "continue", "yield"):
+                out.append("\n")  # restricted production: keep ASI semantics
+            elif nl and (pk in ("word", "num", "str", "regex")
+                         or pt in (")", "]", "}", "++", "--")) \
+                    and tok[:1] in "([`+-/":
+                out.append("\n")  # possible ASI / continuation boundary
+            elif (pt[-1].isalnum() or pt[-1] in "_$") and (tok[0].isalnum() or tok[0] in "_$"):
+                out.append(" ")
+            elif pt[-1] == "+" and tok[0] == "+" or pt[-1] == "-" and tok[0] == "-":
+                out.append(" ")
+            elif pt[-1] == "/" and tok[0] in "/*":
+                out.append(" ")
+        out.append(tok)
+        prev = (kind, tok)
+    return "".join(out) + "\n"
+
+
+def build_assets():
+    """Minify src/{style.css,tools.js,qr.js} into assets/; return size report."""
+    report = []
+    for name, fn in (("style.css", minify_css), ("tools.js", minify_js),
+                     ("qr.js", minify_js)):
+        with open(os.path.join(ROOT, "src", name), encoding="utf-8") as f:
+            source = f.read()
+        minified = fn(source)
+        write(os.path.join("assets", name), minified)
+        report.append((name, len(source.encode()), len(minified.encode())))
+    return report
+
+
 def write(path, content):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -536,6 +776,9 @@ def main():
     for slug, content in static_pages(pages).items():
         written.append(write(os.path.join(slug, "index.html"), content))
     written.append(write("404.html", not_found(pages)))
+    for name, before, after in build_assets():
+        print(f"  assets/{name}: {before} -> {after} bytes "
+              f"({before - after} saved, {100 * (before - after) / before:.1f}%)")
     write(os.path.join("assets", "favicon.svg"), FAVICON)
     write(os.path.join("assets", "og.svg"), OG)
 

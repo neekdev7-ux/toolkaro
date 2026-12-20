@@ -20,9 +20,11 @@ the site needs no build step to serve.
 
 ## Rebuild after edits
 
-Page content lives in `content/*.py`, templates in `build.py`, styles in
-`assets/style.css`, tool logic in `assets/tools.js`, QR encoder in `assets/qr.js`
+Page content lives in `content/*.py`, templates in `build.py`, readable
+styles/tool logic/QR encoder in `src/style.css`, `src/tools.js`, `src/qr.js`
 (written for this project, no third-party code or licence obligations).
+`python3 build.py` minifies them into `assets/` — edit `src/`, never `assets/`
+directly, and bump `asset_version` in CONFIG when assets change.
 
 ```bash
 python3 build.py            # regenerates all HTML + sitemap/robots/llms
